@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#0B1618"/>
+      <stop offset="60%" stop-color="#1A191A"/>
+      <stop offset="100%" stop-color="#281814"/>
+    </linearGradient>
+    <radialGradient id="candleGlow4" cx="38%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#FFE69A" stop-opacity="0.58"/>
+      <stop offset="35%" stop-color="#E8A44E" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0B1618" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="screenGlow4" cx="72%" cy="32%" r="36%">
+      <stop offset="0%" stop-color="#B8D4E3" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0B1618" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blanket4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="55%" stop-color="#E8DEC9"/>
+      <stop offset="100%" stop-color="#C8B69B"/>
+    </linearGradient>
+    <filter id="glow4" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg4)"/>
+  <rect width="800" height="800" fill="url(#candleGlow4)"/>
+  <rect width="800" height="800" fill="url(#screenGlow4)"/>
+
+  <!-- Cozy dark shelf & fairy light garland across background -->
+  <path d="M0 190 Q210 265 440 205 T800 235" fill="none" stroke="#6E5438" stroke-width="2"/>
+  <g filter="url(#glow4)" opacity="0.75">
+    <circle cx="135" cy="222" r="24" fill="#F7DF9C"/>
+    <circle cx="310" cy="232" r="28" fill="#E8C574"/>
+    <circle cx="515" cy="204" r="24" fill="#F7DF9C"/>
+    <circle cx="670" cy="226" r="28" fill="#E8C574"/>
+  </g>
+  <g fill="#FFF5D4">
+    <circle cx="135" cy="222" r="4.5"/>
+    <circle cx="310" cy="232" r="5"/>
+    <circle cx="515" cy="204" r="4.5"/>
+    <circle cx="670" cy="226" r="5"/>
+  </g>
+
+  <!-- Soft blurred cinema glow frame on background right -->
+  <rect x="460" y="95" width="290" height="190" rx="16" fill="#1C2C38" stroke="#364854" stroke-width="4" opacity="0.55"/>
+  <ellipse cx="605" cy="190" rx="100" ry="60" fill="#FFE2A3" opacity="0.16" filter="url(#glow4)"/>
+
+  <!-- Low wooden coffee table -->
+  <path d="M0 535 L800 500 L800 800 L0 800 Z" fill="#231610"/>
+  <path d="M0 535 L800 500" stroke="#E8C574" stroke-opacity="0.22" stroke-width="2"/>
+
+  <!-- Soft draped cable-knit cream blanket in foreground -->
+  <path d="M-20 620 Q160 540 340 605 T820 570 L820 820 L-20 820 Z" fill="url(#blanket4)"/>
+  <path d="M40 650 Q210 595 390 655 T760 630" fill="none" stroke="#D5C4AC" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+  <path d="M20 715 Q230 665 440 722 T790 695" fill="none" stroke="#C5B197" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+
+  <!-- Glass jar scented candle #1 (taller) -->
+  <g transform="translate(260, 415)">
+    <ellipse cx="0" cy="150" rx="54" ry="12" fill="#0B0604" opacity="0.5"/>
+    <!-- Glow halo -->
+    <circle cx="0" cy="-6" r="65" fill="#FFE28C" opacity="0.34" filter="url(#glow4)"/>
+    <!-- Amber glass jar -->
+    <rect x="-44" y="18" width="88" height="128" rx="14" fill="#633619" fill-opacity="0.72" stroke="#E8C574" stroke-opacity="0.45" stroke-width="2"/>
+    <!-- Cream wax inside -->
+    <rect x="-38" y="42" width="76" height="98" rx="10" fill="#F2E4CE" opacity="0.88"/>
+    <!-- Flame -->
+    <path d="M0 -18 C10 -2 12 14 0 22 C-12 14 -10 -2 0 -18 Z" fill="#FFB94E"/>
+    <path d="M0 -8 C5 2 6 12 0 18 C-6 12 -5 2 0 -8 Z" fill="#FFF7D4"/>
+    <!-- Minimalist label -->
+    <rect x="-26" y="72" width="52" height="36" rx="4" fill="#FAF6F0" opacity="0.9"/>
+    <line x1="-16" y1="84" x2="16" y2="84" stroke="#3B2A20" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="-10" y1="94" x2="10" y2="94" stroke="#B93838" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Glass jar scented candle #2 (shorter) -->
+  <g transform="translate(362, 462)">
+    <ellipse cx="0" cy="108" rx="42" ry="10" fill="#0B0604" opacity="0.5"/>
+    <circle cx="0" cy="2" r="48" fill="#FFE28C" opacity="0.3" filter="url(#glow4)"/>
+    <rect x="-34" y="20" width="68" height="84" rx="12" fill="#4E2121" fill-opacity="0.78" stroke="#E8C574" stroke-opacity="0.4" stroke-width="2"/>
+    <rect x="-29" y="38" width="58" height="62" rx="8" fill="#EFE0CC" opacity="0.85"/>
+    <path d="M0 -10 C8 3 9 15 0 22 C-9 15 -8 3 0 -10 Z" fill="#FFB94E"/>
+    <path d="M0 -2 C4 5 4 13 0 18 C-4 13 -4 5 0 -2 Z" fill="#FFF7D4"/>
+  </g>
+
+  <!-- Cozy ceramic popcorn / snack bowl -->
+  <g transform="translate(555, 488)">
+    <ellipse cx="0" cy="96" rx="84" ry="16" fill="#0A0604" opacity="0.5"/>
+    <!-- Popcorn puffs -->
+    <circle cx="-40" cy="4" r="18" fill="#FAF0DA"/>
+    <circle cx="-12" cy="-8" r="20" fill="#FFF7E6"/>
+    <circle cx="22" cy="-4" r="19" fill="#F5E5C6"/>
+    <circle cx="46" cy="8" r="16" fill="#FAF0DA"/>
+    <circle cx="-20" cy="14" r="18" fill="#EBD7B4"/>
+    <circle cx="10" cy="12" r="20" fill="#FFF7E6"/>
+    <!-- Bowl body -->
+    <path d="M-82 14 L82 14 C78 68 48 96 0 96 C-48 96 -78 68 -82 14 Z" fill="#1E3834" stroke="#E8C574" stroke-width="2" stroke-opacity="0.4"/>
+    <ellipse cx="0" cy="14" rx="82" ry="12" fill="none" stroke="#E8C574" stroke-width="3" stroke-opacity="0.5"/>
+  </g>
+</svg>

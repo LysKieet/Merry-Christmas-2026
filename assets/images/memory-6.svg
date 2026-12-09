@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="sky6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09131C"/>
+      <stop offset="60%" stop-color="#13222E"/>
+      <stop offset="100%" stop-color="#222326"/>
+    </linearGradient>
+    <radialGradient id="lampGlow6" cx="72%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#FFF0BA" stop-opacity="0.72"/>
+      <stop offset="35%" stop-color="#E8B860" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#09131C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="street6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162128"/>
+      <stop offset="100%" stop-color="#0B1115"/>
+    </linearGradient>
+    <filter id="glow6" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#sky6)"/>
+  <rect width="800" height="800" fill="url(#lampGlow6)"/>
+
+  <!-- Distant festive city lights -->
+  <g filter="url(#glow6)" opacity="0.65">
+    <circle cx="110" cy="410" r="34" fill="#E8C574"/>
+    <circle cx="205" cy="435" r="24" fill="#B93838"/>
+    <circle cx="320" cy="425" r="28" fill="#F7DF9C"/>
+    <circle cx="670" cy="420" r="32" fill="#E8C574"/>
+  </g>
+
+  <!-- Wet cobblestone street reflecting warm light -->
+  <rect x="0" y="540" width="800" height="260" fill="url(#street6)"/>
+  <ellipse cx="565" cy="645" rx="180" ry="38" fill="#E8C574" opacity="0.16" filter="url(#glow6)"/>
+  <ellipse cx="385" cy="705" rx="130" ry="22" fill="#F7DF9C" opacity="0.12" filter="url(#glow6)"/>
+
+  <!-- Vintage golden streetlamp on right -->
+  <g transform="translate(590, 145)">
+    <rect x="-7" y="95" width="14" height="440" fill="#182022"/>
+    <rect x="-18" y="490" width="36" height="45" rx="4" fill="#12181A"/>
+    <!-- Lantern glass head -->
+    <polygon points="-32,30 32,30 22,95 -22,95" fill="#FFE79E" fill-opacity="0.85" stroke="#2B3234" stroke-width="5"/>
+    <polygon points="-38,30 38,30 0,2" fill="#182022"/>
+    <circle cx="0" cy="62" r="22" fill="#FFF8DC"/>
+  </g>
+
+  <!-- Couple walking closely under clear glowing umbrella -->
+  <g transform="translate(365, 315)">
+    <!-- Clear umbrella canopy catching golden light -->
+    <path d="M-155 82 C-145 -22 145 -22 155 82 Q75 68 0 78 Q-75 68 -155 82 Z" fill="#E8EEF2" fill-opacity="0.22" stroke="#F7DF9C" stroke-opacity="0.65" stroke-width="3"/>
+    <!-- Umbrella ribs -->
+    <path d="M0 4 Q-56 30 -88 76 M0 4 Q56 30 88 76 M0 4 L0 78" fill="none" stroke="#FAF6F0" stroke-opacity="0.32" stroke-width="2"/>
+    <line x1="0" y1="78" x2="0" y2="185" stroke="#C8B49A" stroke-width="4"/>
+
+    <!-- Him (left) -->
+    <path d="M-82 375 L-72 175 C-70 144 -48 130 -20 130 C8 130 26 146 28 178 L32 375 Z" fill="#142725"/>
+    <circle cx="-22" cy="96" r="28" fill="#1A1718"/>
+
+    <!-- Her (right, tucked under his arm) -->
+    <path d="M-8 375 L-2 184 C0 156 18 144 44 144 C70 144 86 160 90 192 L96 375 Z" fill="#EFE4D2"/>
+    <path d="M16 146 Q46 160 72 146 Q74 164 46 168 Q18 164 16 146 Z" fill="#B93838"/>
+    <circle cx="44" cy="112" r="25" fill="#1F1515"/>
+    <path d="M20 112 C22 148 36 172 48 172 C62 172 68 144 68 112 Z" fill="#1F1515"/>
+  </g>
+
+  <!-- Gentle falling snow illuminated by lamp -->
+  <g fill="#FAF6F0">
+    <circle cx="120" cy="140" r="3" opacity="0.7"/>
+    <circle cx="245" cy="215" r="2.5" opacity="0.6"/>
+    <circle cx="380" cy="120" r="3.5" opacity="0.75"/>
+    <circle cx="510" cy="190" r="4" opacity="0.9"/>
+    <circle cx="680" cy="240" r="3.2" opacity="0.85"/>
+    <circle cx="470" cy="310" r="2.8" opacity="0.8"/>
+    <circle cx="640" cy="340" r="3.5" opacity="0.85"/>
+    <circle cx="170" cy="330" r="2.5" opacity="0.6"/>
+    <circle cx="290" cy="495" r="2.2" opacity="0.6"/>
+    <circle cx="545" cy="465" r="3" opacity="0.85"/>
+    <circle cx="715" cy="510" r="2.5" opacity="0.7"/>
+  </g>
+</svg>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1918">
+  <title>Merry Christmas 2026 • Món Quà Nhỏ Dành Riêng Cho Em</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1918'/%3E%3Cpolygon points='32,8 16,32 25,32 13,50 51,50 39,32 48,32' fill='%2318473B'/%3E%3Crect x='28' y='50' width='8' height='7' rx='2' fill='%23533323'/%3E%3Ccircle cx='32' cy='9' r='4' fill='%23F7DF9C'/%3E%3Ccircle cx='27' cy='39' r='3' fill='%23B93838'/%3E%3Ccircle cx='38' cy='43' r='3' fill='%23E8C574'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts với đầy đủ bộ ký tự tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="gate-locked">
+  <!-- Nền tuyết rơi & bokeh lấp lánh (HTML5 Canvas) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- Canvas riêng cho hiệu ứng pháo hoa / lấp lánh khi mở hộp quà -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       1. MÀN HÌNH MỞ ĐẦU (WELCOME GIFT GATE)
+  ========================================================== -->
+  <section id="gift-gate" class="gift-gate" aria-label="Màn hình chào mừng Giáng Sinh">
+    <div class="gate-card glass-panel">
+      <div class="gate-corner gate-corner-tl" aria-hidden="true"></div>
+      <div class="gate-corner gate-corner-tr" aria-hidden="true"></div>
+      <div class="gate-corner gate-corner-bl" aria-hidden="true"></div>
+      <div class="gate-corner gate-corner-br" aria-hidden="true"></div>
+
+      <div class="gate-emblem" aria-hidden="true">
+        <div class="gate-glow"></div>
+        <svg class="gate-gift-svg" viewBox="0 0 120 120" width="96" height="96">
+          <defs>
+            <linearGradient id="gateBoxGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C84646"/>
+              <stop offset="100%" stop-color="#8B2323"/>
+            </linearGradient>
+            <linearGradient id="gateGoldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF0BC"/>
+              <stop offset="50%" stop-color="#E8C574"/>
+              <stop offset="100%" stop-color="#C89F45"/>
+            </linearGradient>
+          </defs>
+          <!-- Sparkles -->
+          <path d="M22 24 L25 32 L33 35 L25 38 L22 46 L19 38 L11 35 L19 32 Z" fill="#F7DF9C" opacity="0.85"/>
+          <path d="M98 18 L100 24 L106 26 L100 28 L98 34 L96 28 L90 26 L96 24 Z" fill="#F7DF9C" opacity="0.75"/>
+          <circle cx="96" cy="52" r="2.5" fill="#FAF6F0" opacity="0.8"/>
+          <!-- Gift Box Base -->
+          <rect x="25" y="50" width="70" height="50" rx="8" fill="url(#gateBoxGrad)" stroke="#E8C574" stroke-opacity="0.45" stroke-width="1.5"/>
+          <!-- Gift Lid -->
+          <rect x="20" y="38" width="80" height="16" rx="5" fill="#B93838" stroke="#E8C574" stroke-opacity="0.6" stroke-width="1.5"/>
+          <!-- Gold Ribbon Vertical & Horizontal -->
+          <rect x="54" y="38" width="12" height="62" fill="url(#gateGoldGrad)"/>
+          <rect x="25" y="68" width="70" height="10" fill="url(#gateGoldGrad)" opacity="0.92"/>
+          <!-- Ribbon Bow -->
+          <path d="M60 38 C45 20 30 24 34 36 C37 42 52 40 60 38 Z" fill="url(#gateGoldGrad)"/>
+          <path d="M60 38 C75 20 90 24 86 36 C83 42 68 40 60 38 Z" fill="url(#gateGoldGrad)"/>
+          <circle cx="60" cy="38" r="5" fill="#FFF3CA"/>
+        </svg>
+      </div>
+
+      <p class="eyebrow" id="gate-eyebrow">Christmas Eve • 25.12.2026</p>
+      <h1 class="gate-message" id="gate-message">
+        Gửi Minh Anh, có một món quà Giáng Sinh nhỏ dành riêng cho em...
+      </h1>
+
+      <button type="button" id="open-gift-btn" class="btn-primary gate-cta">
+        <span id="gate-btn-text">Mở quà ngay 🎄</span>
+      </button>
+
+      <p class="gate-subnote" id="gate-subnote">
+        Nhớ bật loa nhẹ một chút để nghe giai điệu Giáng Sinh nhé
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       NỘI DUNG CHÍNH
+  ========================================================== -->
+  <main id="main-content" class="main-content" aria-hidden="true">
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-item">
+          <span class="pill-badge" id="hero-badge">Cozy Winter Romance • 2026</span>
+          <h1 class="hero-title" id="hero-title">
+            Merry Christmas, Minh Anh ❤️
+          </h1>
+          <p class="hero-subtitle" id="hero-subtitle">
+            Ngoài kia trời cuối đông có thể hơi lạnh, nhưng mong góc nhỏ này sẽ giữ cho em một mùa Giáng Sinh thật ấm áp và dịu dàng.
+          </p>
+
+          <!-- Bộ đếm ngày yêu -->
+          <div class="love-days-pill glass-panel">
+            <span class="love-heart" aria-hidden="true">♥</span>
+            <span id="love-days-text">Chúng ta đã bên nhau ... ngày</span>
+          </div>
+
+          <!-- Đồng hồ đếm ngược đến 25/12/2026 -->
+          <div class="countdown-card glass-panel" id="countdown-card">
+            <p class="countdown-label" id="countdown-label">Đếm ngược đến Giáng Sinh 25/12/2026</p>
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-days">00</span>
+                <span class="countdown-name">Ngày</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-hours">00</span>
+                <span class="countdown-name">Giờ</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-minutes">00</span>
+                <span class="countdown-name">Phút</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-seconds">00</span>
+                <span class="countdown-name">Giây</span>
+              </div>
+            </div>
+            <div class="countdown-arrived hidden" id="countdown-arrived">
+              <p class="arrived-title" id="arrived-title">Chúc Mừng Giáng Sinh An Lành!</p>
+              <p class="arrived-sub" id="arrived-sub"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minh họa cây thông Giáng Sinh SVG/CSS lung linh -->
+        <div class="hero-visual reveal-item" aria-hidden="true">
+          <div class="tree-stage">
+            <div class="tree-aura"></div>
+            <svg class="christmas-tree-svg" viewBox="0 0 360 440" width="360" height="440">
+              <defs>
+                <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF5C8" stop-opacity="0.95"/>
+                  <stop offset="45%" stop-color="#E8C574" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#E8C574" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="pineTier1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1D5144"/>
+                  <stop offset="100%" stop-color="#0E3028"/>
+                </linearGradient>
+                <linearGradient id="pineTier2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#18473B"/>
+                  <stop offset="100%" stop-color="#0B2720"/>
+                </linearGradient>
+                <linearGradient id="pineTier3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#143D32"/>
+                  <stop offset="100%" stop-color="#09211B"/>
+                </linearGradient>
+                <linearGradient id="starGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFF7D4"/>
+                  <stop offset="55%" stop-color="#E8C574"/>
+                  <stop offset="100%" stop-color="#C69C43"/>
+                </linearGradient>
+                <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#3B2317"/>
+                  <stop offset="50%" stop-color="#533323"/>
+                  <stop offset="100%" stop-color="#2B180F"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Bóng nền dưới chân cây -->
+              <ellipse cx="180" cy="396" rx="126" ry="18" fill="#050D0C" opacity="0.72"/>
+              <!-- Thân cây -->
+              <rect x="162" y="336" width="36" height="58" rx="6" fill="url(#trunkGrad)"/>
+
+              <!-- Tầng lá thông từ dưới lên -->
+              <path d="M180 185 C135 245 86 295 44 344 C118 358 242 358 316 344 C274 295 225 245 180 185 Z" fill="url(#pineTier3)"/>
+              <path d="M180 124 C142 180 100 226 68 274 C132 288 228 288 292 274 C260 226 218 180 180 124 Z" fill="url(#pineTier2)"/>
+              <path d="M180 70 C150 118 118 156 92 198 C144 210 216 210 268 198 C242 156 210 118 180 70 Z" fill="url(#pineTier1)"/>
+
+              <!-- Dây ruy-băng vàng uốn lượn -->
+              <path d="M105 188 Q182 214 256 184" fill="none" stroke="#E8C574" stroke-width="3" stroke-opacity="0.7" stroke-linecap="round"/>
+              <path d="M84 260 Q180 296 276 256" fill="none" stroke="#E8C574" stroke-width="3.5" stroke-opacity="0.7" stroke-linecap="round"/>
+              <path d="M60 330 Q180 370 302 326" fill="none" stroke="#E8C574" stroke-width="4" stroke-opacity="0.7" stroke-linecap="round"/>
+
+              <!-- Ngôi sao phát sáng trên đỉnh -->
+              <circle cx="180" cy="54" r="46" fill="url(#starHalo)" class="star-halo"/>
+              <polygon class="tree-star" points="180,24 187,44 208,44 191,56 198,76 180,64 162,76 169,56 152,44 173,44" fill="url(#starGold)"/>
+
+              <!-- Quả châu trang trí -->
+              <circle cx="152" cy="162" r="8" fill="#B93838"/>
+              <circle cx="206" cy="176" r="7.5" fill="#E8C574"/>
+              <circle cx="132" cy="236" r="9.5" fill="#E8C574"/>
+              <circle cx="184" cy="224" r="8.5" fill="#B93838"/>
+              <circle cx="232" cy="242" r="9" fill="#FAF6F0"/>
+              <circle cx="104" cy="306" r="10.5" fill="#B93838"/>
+              <circle cx="164" cy="316" r="9.5" fill="#E8C574"/>
+              <circle cx="218" cy="304" r="10" fill="#B93838"/>
+              <circle cx="264" cy="318" r="9.5" fill="#E8C574"/>
+
+              <!-- Điểm sáng highlight trên quả châu -->
+              <circle cx="149" cy="159" r="2.2" fill="#FAF6F0" opacity="0.75"/>
+              <circle cx="181" cy="221" r="2.2" fill="#FAF6F0" opacity="0.75"/>
+              <circle cx="101" cy="302" r="2.6" fill="#FAF6F0" opacity="0.75"/>
+              <circle cx="215" cy="300" r="2.4" fill="#FAF6F0" opacity="0.75"/>
+
+              <!-- Đèn fairy lights nhấp nháy -->
+              <g class="tree-lights">
+                <circle class="fairy-light l1" cx="176" cy="112" r="4"/>
+                <circle class="fairy-light l2" cx="146" cy="138" r="4.5"/>
+                <circle class="fairy-light l3" cx="204" cy="144" r="4"/>
+                <circle class="fairy-light l4" cx="178" cy="186" r="4.5"/>
+                <circle class="fairy-light l5" cx="122" cy="212" r="4.5"/>
+                <circle class="fairy-light l6" cx="222" cy="214" r="4.5"/>
+                <circle class="fairy-light l7" cx="154" cy="264" r="5"/>
+                <circle class="fairy-light l8" cx="204" cy="268" r="4.5"/>
+                <circle class="fairy-light l9" cx="88" cy="292" r="4.5"/>
+                <circle class="fairy-light l10" cx="256" cy="288" r="4.5"/>
+                <circle class="fairy-light l11" cx="136" cy="336" r="5"/>
+                <circle class="fairy-light l12" cx="192" cy="340" r="5"/>
+                <circle class="fairy-light l13" cx="244" cy="336" r="4.5"/>
+              </g>
+
+              <!-- Hộp quà nhỏ dưới chân cây -->
+              <g transform="translate(96, 356)">
+                <rect x="0" y="0" width="46" height="36" rx="5" fill="#9E2D2D"/>
+                <rect x="19" y="0" width="8" height="36" fill="#E8C574"/>
+                <rect x="0" y="14" width="46" height="7" fill="#E8C574"/>
+              </g>
+              <g transform="translate(216, 362)">
+                <rect x="0" y="0" width="42" height="30" rx="5" fill="#FAF6F0"/>
+                <rect x="17" y="0" width="7" height="30" fill="#B93838"/>
+                <rect x="0" y="11" width="42" height="6" fill="#B93838"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <a href="#love-letter" class="scroll-cue" aria-label="Cuộn xuống bức thư Giáng Sinh">
+        <span id="scroll-hint-text">Cuộn xuống để mở lá thư của anh</span>
+        <span class="scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <!-- 3. BỨC THƯ GIÁNG SINH TƯƠNG TÁC (INTERACTIVE LOVE LETTER) -->
+    <section id="love-letter" class="section letter-section">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow" id="letter-eyebrow">A Note Under The Tree</p>
+          <h2 class="section-title" id="letter-section-title">Đôi Dòng Gửi Em Mùa Đông Này</h2>
+          <p class="section-subtitle" id="letter-section-subtitle">
+            Một lá thư nhỏ anh viết riêng cho em trong không khí se lạnh của những ngày cuối năm.
+          </p>
+        </header>
+
+        <div class="envelope-stage reveal-item">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <!-- Phong bì tương tác -->
+            <div class="envelope-shell" id="envelope-shell">
+              <div class="envelope-back"></div>
+
+              <!-- Lá thư trượt lên khi mở -->
+              <article class="letter-paper" id="letter-paper" aria-hidden="true">
+                <div class="letter-inner-frame">
+                  <div class="letter-ornament" aria-hidden="true">❄ ✦ ❄</div>
+                  <p class="letter-date" id="letter-date">Đêm Giáng Sinh, 25 tháng 12 năm 2026</p>
+                  <h3 class="letter-salutation" id="letter-salutation">Gửi Minh Anh thương,</h3>
+                  <div class="letter-body" id="letter-body"></div>
+                  <div class="letter-sign-block">
+                    <p class="letter-closing" id="letter-closing">Thương em thật nhiều,</p>
+                    <p class="letter-signature" id="letter-signature">Tuấn của em</p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Túi phong bì mặt trước -->
+              <div class="envelope-pocket" aria-hidden="true">
+                <div class="pocket-left"></div>
+                <div class="pocket-right"></div>
+                <div class="pocket-bottom"></div>
+              </div>
+
+              <!-- Nắp phong bì xoay 3D -->
+              <div class="envelope-flap" aria-hidden="true">
+                <div class="flap-inner"></div>
+              </div>
+
+              <!-- Con dấu sáp đỏ -->
+              <button
+                type="button"
+                id="wax-seal-btn"
+                class="wax-seal-btn"
+                aria-label="Chạm vào con dấu sáp đỏ để mở lá thư Giáng Sinh"
+                aria-expanded="false"
+              >
+                <span class="wax-seal-ring"></span>
+                <span class="wax-seal-symbol" id="wax-seal-symbol">♥</span>
+              </button>
+            </div>
+
+            <p class="envelope-hint" id="envelope-hint">Chạm vào dấu sáp đỏ để mở thư</p>
+
+            <button type="button" id="close-letter-btn" class="btn-ghost hidden">
+              Gấp lại phong thư
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. GÓC KỶ NIỆM (POLAROID MEMORY GALLERY) -->
+    <section id="memories" class="section memories-section">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow" id="memories-eyebrow">Our Polaroid Moments</p>
+          <h2 class="section-title" id="memories-title">Góc Kỷ Niệm Của Hai Đứa</h2>
+          <p class="section-subtitle" id="memories-subtitle">
+            Bấm vào từng tấm ảnh để xem rõ hơn những khoảnh khắc anh luôn trân trọng.
+          </p>
+        </header>
+
+        <div class="polaroid-gallery-wrap reveal-item">
+          <div class="polaroid-track" id="polaroid-grid" role="list">
+            <!-- Render bằng JS từ config.js -->
+          </div>
+
+          <div class="mobile-carousel-controls" id="mobile-carousel-controls">
+            <p class="mobile-swipe-hint" id="mobile-swipe-hint">Vuốt ngang để xem thêm kỷ niệm →</p>
+            <div class="carousel-dots" id="carousel-dots" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HỘP QUÀ BÍ MẬT (INTERACTIVE CHRISTMAS VOUCHERS) -->
+    <section id="vouchers" class="section vouchers-section">
+      <div class="container">
+        <header class="section-header reveal-item">
+          <p class="eyebrow" id="vouchers-eyebrow">Special Little Surprises</p>
+          <h2 class="section-title" id="vouchers-title">Hộp Quà Bí Mật Dành Cho Em</h2>
+          <p class="section-subtitle" id="vouchers-subtitle">
+            Mỗi hộp quà là một tấm vé nhỏ có hiệu lực bất cứ khi nào em muốn sử dụng. Hãy mở từng hộp nhé!
+          </p>
+        </header>
+
+        <div class="vouchers-grid reveal-item" id="vouchers-grid">
+          <!-- Render bằng JS từ config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-divider" aria-hidden="true">
+          <span>✦</span>
+        </div>
+        <p class="footer-main" id="footer-main">
+          Made with all my love for Minh Anh • Christmas 2026
+        </p>
+        <p class="footer-sub" id="footer-sub">
+          Chúc em một mùa Giáng Sinh an lành, ấm áp và luôn mỉm cười thật tươi.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       7. LIGHTBOX PHÓNG TO ẢNH POLAROID
+  ========================================================== -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Xem ảnh kỷ niệm"
+  >
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Đóng ảnh">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div class="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Ảnh trước">
+          <span aria-hidden="true">&#8249;</span>
+        </button>
+
+        <figure class="lightbox-polaroid">
+          <div class="lightbox-img-frame">
+            <img id="lightbox-img" src="" alt="">
+          </div>
+          <figcaption class="lightbox-meta">
+            <span class="lightbox-date" id="lightbox-date"></span>
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+            <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+          </figcaption>
+        </figure>
+
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Ảnh tiếp theo">
+          <span aria-hidden="true">&#8250;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       8. TRÌNH PHÁT NHẠC NỔI (FLOATING MUSIC PLAYER)
+  ========================================================== -->
+  <div class="music-player glass-panel" id="music-player" aria-label="Trình phát nhạc Giáng Sinh">
+    <button
+      type="button"
+      id="music-toggle-btn"
+      class="music-toggle-btn"
+      aria-label="Bật hoặc tắt nhạc nền"
+      aria-pressed="false"
+    >
+      <span class="vinyl-disc" aria-hidden="true">
+        <span class="vinyl-center"></span>
+      </span>
+      <span class="music-info">
+        <span class="music-title" id="music-title">Silent Night (Music Box)</span>
+        <span class="music-status" id="music-status">Chạm để phát nhạc</span>
+      </span>
+      <span class="music-eq" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
+  </div>
+
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

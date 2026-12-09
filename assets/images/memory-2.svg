@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1918"/>
+      <stop offset="52%" stop-color="#172427"/>
+      <stop offset="100%" stop-color="#221713"/>
+    </linearGradient>
+    <linearGradient id="tableWood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B261C"/>
+      <stop offset="50%" stop-color="#291A13"/>
+      <stop offset="100%" stop-color="#1A100C"/>
+    </linearGradient>
+    <radialGradient id="windowGlow" cx="50%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#E8C574" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#1E3134" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B1918" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mugCream" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="65%" stop-color="#E8DEC9"/>
+      <stop offset="100%" stop-color="#C9B79C"/>
+    </linearGradient>
+    <linearGradient id="mugWine" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#C74747"/>
+      <stop offset="55%" stop-color="#9B2C2C"/>
+      <stop offset="100%" stop-color="#6B1B1B"/>
+    </linearGradient>
+    <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="steamBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg2)"/>
+  <rect width="800" height="520" fill="url(#windowGlow)"/>
+
+  <!-- Rainy window frame in background -->
+  <rect x="75" y="45" width="650" height="410" rx="14" fill="#101C20" stroke="#2D3C3E" stroke-width="10"/>
+  <line x1="400" y1="45" x2="400" y2="455" stroke="#263537" stroke-width="8"/>
+  <line x1="75" y1="250" x2="725" y2="250" stroke="#263537" stroke-width="8"/>
+
+  <!-- Warm outside bokeh through rainy glass -->
+  <g filter="url(#soft2)">
+    <circle cx="195" cy="145" r="46" fill="#E8C574" opacity="0.5"/>
+    <circle cx="290" cy="195" r="34" fill="#F7DF9C" opacity="0.4"/>
+    <circle cx="520" cy="140" r="54" fill="#E8C574" opacity="0.55"/>
+    <circle cx="625" cy="210" r="40" fill="#B93838" opacity="0.38"/>
+    <circle cx="170" cy="340" r="38" fill="#F7DF9C" opacity="0.3"/>
+    <circle cx="585" cy="355" r="48" fill="#E8C574" opacity="0.35"/>
+  </g>
+
+  <!-- Subtle raindrops on glass -->
+  <g stroke="#DCE8EC" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round">
+    <line x1="150" y1="90" x2="146" y2="125"/>
+    <line x1="230" y1="160" x2="225" y2="205"/>
+    <line x1="340" y1="100" x2="337" y2="138"/>
+    <line x1="470" y1="120" x2="466" y2="164"/>
+    <line x1="590" y1="88" x2="585" y2="128"/>
+    <line x1="660" y1="165" x2="656" y2="210"/>
+    <line x1="210" y1="290" x2="207" y2="330"/>
+    <line x1="530" y1="285" x2="526" y2="322"/>
+  </g>
+
+  <!-- Rustic wooden cafe table -->
+  <path d="M0 445 L800 445 L800 800 L0 800 Z" fill="url(#tableWood)"/>
+  <line x1="0" y1="447" x2="800" y2="447" stroke="#E8C574" stroke-opacity="0.25" stroke-width="3"/>
+
+  <!-- Warm candlelight pool on table -->
+  <ellipse cx="400" cy="590" rx="300" ry="120" fill="#E8A95B" opacity="0.16" filter="url(#soft2)"/>
+
+  <!-- Delicate fairy light strand resting on table back -->
+  <path d="M40 485 Q220 462 410 490 T760 478" fill="none" stroke="#5D4433" stroke-width="2"/>
+  <g>
+    <circle cx="120" cy="476" r="5" fill="#FFF1C2"/>
+    <circle cx="285" cy="472" r="5.5" fill="#FFE394"/>
+    <circle cx="465" cy="488" r="5" fill="#FFF1C2"/>
+    <circle cx="655" cy="482" r="5.5" fill="#FFE394"/>
+  </g>
+
+  <!-- Pine sprig & cinnamon accents -->
+  <path d="M350 690 C385 676 430 676 470 692" fill="none" stroke="#1E463B" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="412" cy="676" r="6" fill="#B93838"/>
+  <circle cx="426" cy="683" r="5" fill="#D14949"/>
+
+  <!-- Left Mug (Cream) -->
+  <g transform="translate(275, 515)">
+    <ellipse cx="0" cy="158" rx="96" ry="22" fill="#0B0604" opacity="0.55"/>
+    <!-- Handle -->
+    <path d="M-84 36 C-128 36 -128 112 -82 112" fill="none" stroke="#E8DEC9" stroke-width="16" stroke-linecap="round"/>
+    <!-- Body -->
+    <path d="M-84 12 L84 12 L74 134 C72 152 44 162 0 162 C-44 162 -72 152 -74 134 Z" fill="url(#mugCream)"/>
+    <!-- Hot cocoa top -->
+    <ellipse cx="0" cy="12" rx="84" ry="24" fill="#4A2717"/>
+    <!-- Foam & heart marshmallow -->
+    <ellipse cx="0" cy="12" rx="68" ry="16" fill="#6B3C26"/>
+    <path d="M-12 8 C-18 -2 -2 -4 0 5 C2 -4 18 -2 12 8 C8 14 0 19 0 19 C0 19 -8 14 -12 8 Z" fill="#FAF6F0"/>
+    <circle cx="26" cy="10" r="8" fill="#F2E6D5"/>
+    <circle cx="-28" cy="14" r="7" fill="#F2E6D5"/>
+    <!-- Cinnamon stick -->
+    <rect x="28" y="-12" width="12" height="36" rx="4" transform="rotate(24 34 6)" fill="#8B4A2B"/>
+  </g>
+
+  <!-- Right Mug (Wine Red) -->
+  <g transform="translate(525, 502)">
+    <ellipse cx="0" cy="166" rx="96" ry="22" fill="#0B0604" opacity="0.55"/>
+    <!-- Handle -->
+    <path d="M84 36 C128 36 128 112 82 112" fill="none" stroke="#9B2C2C" stroke-width="16" stroke-linecap="round"/>
+    <!-- Body -->
+    <path d="M-84 12 L84 12 L74 138 C72 158 44 168 0 168 C-44 168 -72 158 -74 138 Z" fill="url(#mugWine)"/>
+    <ellipse cx="0" cy="12" rx="84" ry="24" fill="#FAF6F0" opacity="0.22"/>
+    <ellipse cx="0" cy="12" rx="79" ry="21" fill="#472415"/>
+    <!-- Cream swirl -->
+    <ellipse cx="0" cy="12" rx="56" ry="14" fill="#EADBC6"/>
+    <ellipse cx="0" cy="8" rx="34" ry="9" fill="#FAF6F0"/>
+    <path d="M-14 8 Q0 16 16 8" fill="none" stroke="#8A4B2B" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Gentle steam curls -->
+  <g fill="none" stroke="#FAF6F0" stroke-linecap="round" filter="url(#steamBlur)" opacity="0.34">
+    <path d="M258 486 Q240 440 268 398 T252 320" stroke-width="7"/>
+    <path d="M298 480 Q316 435 292 385" stroke-width="5"/>
+    <path d="M510 475 Q490 426 520 380 T504 305" stroke-width="7"/>
+    <path d="M548 470 Q568 424 542 378" stroke-width="5"/>
+  </g>
+</svg>

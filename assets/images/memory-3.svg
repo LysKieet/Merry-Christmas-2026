@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111C2D"/>
+      <stop offset="45%" stop-color="#302935"/>
+      <stop offset="78%" stop-color="#8A5745"/>
+      <stop offset="100%" stop-color="#E8B974"/>
+    </linearGradient>
+    <radialGradient id="sun3" cx="50%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#FFF0BF" stop-opacity="0.8"/>
+      <stop offset="45%" stop-color="#E8A95B" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E8A95B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="mist3" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#sky3)"/>
+  <rect width="800" height="800" fill="url(#sun3)"/>
+
+  <!-- Stars in upper twilight -->
+  <g fill="#FAF6F0" opacity="0.65">
+    <circle cx="120" cy="95" r="2"/>
+    <circle cx="240" cy="70" r="1.5"/>
+    <circle cx="385" cy="115" r="2"/>
+    <circle cx="535" cy="65" r="1.8"/>
+    <circle cx="670" cy="125" r="2.2"/>
+    <circle cx="615" cy="175" r="1.4"/>
+  </g>
+
+  <!-- Distant mountain ridges -->
+  <path d="M0 445 Q150 350 320 420 T650 390 L800 430 L800 800 L0 800 Z" fill="#232D36" opacity="0.65"/>
+  <path d="M0 500 Q200 420 420 470 T800 450 L800 800 L0 800 Z" fill="#172425" opacity="0.85"/>
+  <!-- Soft valley mist -->
+  <ellipse cx="400" cy="500" rx="450" ry="52" fill="#F2D7AA" opacity="0.22" filter="url(#mist3)"/>
+
+  <!-- Foreground pine forest ridge -->
+  <path d="M0 565 Q230 515 480 550 T800 525 L800 800 L0 800 Z" fill="#0B1918"/>
+  <!-- Tiny distant cabin lights -->
+  <g fill="#F7DF9C" opacity="0.85">
+    <circle cx="188" cy="524" r="2.5"/>
+    <circle cx="196" cy="526" r="2"/>
+    <circle cx="610" cy="512" r="2.5"/>
+    <circle cx="634" cy="518" r="2"/>
+  </g>
+
+  <!-- Wooden overlook railing -->
+  <rect x="0" y="642" width="800" height="16" fill="#281A14"/>
+  <rect x="0" y="642" width="800" height="3" fill="#E8C574" opacity="0.35"/>
+  <rect x="70" y="655" width="16" height="145" fill="#1D120E"/>
+  <rect x="714" y="655" width="16" height="145" fill="#1D120E"/>
+  <rect x="0" y="720" width="800" height="12" fill="#1B100C"/>
+
+  <!-- Couple standing closely together overlooking sunset -->
+  <!-- Him (left) -->
+  <g transform="translate(352, 415)">
+    <path d="M-46 385 L-38 145 C-36 105 -12 88 18 88 C48 88 66 108 68 148 L74 385 Z" fill="#152626"/>
+    <!-- Coat rim highlight -->
+    <path d="M-38 145 C-36 105 -12 88 18 88" fill="none" stroke="#E8C574" stroke-width="2" stroke-opacity="0.45"/>
+    <!-- Head -->
+    <circle cx="14" cy="48" r="34" fill="#1D1A1C"/>
+    <path d="M-16 38 C-14 14 18 6 42 22 C48 34 48 54 44 62 C30 50 -2 48 -16 38 Z" fill="#141112"/>
+  </g>
+
+  <!-- Her (right, leaning gently on his shoulder) -->
+  <g transform="translate(442, 438)">
+    <path d="M-48 362 L-40 132 C-38 96 -14 82 14 82 C44 82 60 102 64 140 L72 362 Z" fill="#4A2125"/>
+    <!-- Head tilted softly inward -->
+    <circle cx="-2" cy="44" r="31" fill="#241918"/>
+    <path d="M-32 40 C-26 8 18 6 30 38 C36 62 32 98 18 112 C4 102 -20 96 -32 40 Z" fill="#1A1212"/>
+  </g>
+
+  <!-- Shared cozy cream wool scarf -->
+  <path d="M335 505 Q405 524 468 506 Q478 525 462 536 Q400 554 334 532 Z" fill="#EFE4D2"/>
+  <path d="M388 530 L376 620 L404 624 L412 534 Z" fill="#DFCEB6"/>
+  <path d="M430 526 L445 612 L470 606 L454 522 Z" fill="#FAF6F0" opacity="0.9"/>
+</svg>
