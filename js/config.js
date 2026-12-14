@@ -87,10 +87,10 @@ window.CHRISTMAS_CONFIG = {
       alt: "bị cả lớp gán ghép, toi cũng ạ!"
     },
     {
-      image: "assets/images/memory-5.svg",
+      image: "assets/images/anh-5.jpg",
       date: "20 • 12 • 2025",
-      caption: "Cùng nhau tự tay trang trí cây thông Noel",
-      alt: "Hai đứa cùng treo đồ trang trí lên cây thông Giáng Sinh"
+      caption: "Lần đầu đi date ở bờ hồ đóa",
+      alt: "Lần đầu đi date ở bờ hồ đóa"
     },
     {
       image: "assets/images/memory-6.svg",
