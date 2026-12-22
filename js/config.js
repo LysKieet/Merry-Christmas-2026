@@ -12,7 +12,7 @@ window.CHRISTMAS_CONFIG = {
   senderName: "bạn trai tuất con",                 // Tên hoặc biệt danh của bạn (vd: "Anh yêu", "Tuấn")
   loveStartDate: "2026-12-05",        // Ngày bắt đầu yêu nhau (định dạng YYYY-MM-DD)
   christmasDate: "2026-12-25T00:00:00", // Thời điểm đếm ngược đến Giáng Sinh 25/12/2026
-  },
+  
   // 2. Màn hình mở đầu (Gift Gate)
   welcome: {
     eyebrow: "Christmas Eve • 25.12.2026",
