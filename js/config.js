@@ -12,7 +12,7 @@ window.CHRISTMAS_CONFIG = {
   senderName: "bạn trai tuất con",                 // Tên hoặc biệt danh của bạn (vd: "Anh yêu", "Tuấn")
   loveStartDate: "2026-12-05",        // Ngày bắt đầu yêu nhau (định dạng YYYY-MM-DD)
   christmasDate: "2026-12-25T00:00:00", // Thời điểm đếm ngược đến Giáng Sinh 25/12/2026
-
+  },
   // 2. Màn hình mở đầu (Gift Gate)
   welcome: {
     eyebrow: "Christmas Eve • 25.12.2026",
@@ -85,7 +85,7 @@ window.CHRISTMAS_CONFIG = {
       date: "28 • 11 • 2026",
       caption: "Không nghĩ là mình hợp đôi và đôi mình nổ cả lớp đến thế!",
       alt: "bị cả lớp gán ghép, toi cũng ạ!"
-    }
+      },
     {
       image: "assets/images/anh-5.jpg",
       date: "20 • 12 • 2025",
@@ -153,6 +153,6 @@ window.CHRISTMAS_CONFIG = {
   // 8. Chân trang (Footer)
   footer: {
     textTemplate: "Made with all my love for {recipientName} • Christmas 2026",
-    subtext: "Chúc em một mùa Giáng Sinh an lành, ấm áp và luôn mỉm cười thật tươi."
+    subtext: "Chúc em yêu một mùa Giáng Sinh an lành, ấm áp và luôn mỉm cười thật tươi."
   }
 };
