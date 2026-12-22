@@ -8,8 +8,8 @@
 
 window.CHRISTMAS_CONFIG = {
   // 1. Thông tin cơ bản của hai bạn
-  recipientName: "my lover",          // Tên hoặc biệt danh bạn gái (vd: "Công chúa nhỏ", "Minh Anh")
-  senderName: "bạn trai cún con",                 // Tên hoặc biệt danh của bạn (vd: "Anh yêu", "Tuấn")
+  recipientName: "my love",          // Tên hoặc biệt danh bạn gái (vd: "Công chúa nhỏ", "Minh Anh")
+  senderName: "bạn trai tuất con",                 // Tên hoặc biệt danh của bạn (vd: "Anh yêu", "Tuấn")
   loveStartDate: "2026-12-05",        // Ngày bắt đầu yêu nhau (định dạng YYYY-MM-DD)
   christmasDate: "2026-12-25T00:00:00", // Thời điểm đếm ngược đến Giáng Sinh 25/12/2026
 
@@ -42,7 +42,7 @@ window.CHRISTMAS_CONFIG = {
     hintText: "Chạm vào dấu sáp đỏ để mở thư",
     closeButtonText: "Gấp lại phong thư",
     dateLabel: "Đêm Giáng Sinh, 25 tháng 12 năm 2026",
-    salutationTemplate: "Gửi {recipientName} thương,",
+    salutationTemplate: "Gửi {recipientName},",
     paragraphs: [
       "Đây là mùa Giáng Sinh đôi mình được ở cạnh nhau ha! Nhìn lại quãng thời gian từ những ngày đầu còn nhắn tin thâu đêm đến tận bây giờ, điều Kiệt thấy may mắn nhất không phải là những dịp thật lớn lao, mà là có Uyên trong từng khoảnh khắc bình dị mỗi ngày.",
       "Cảm ơn Uyên vì đã luôn kiên nhẫn, dịu dàng và mang đến cho Kiet cảm giác bình yên mỗi khi mệt mỏi. Chỉ cần một tin nhắn hỏi thăm của Uyên, một cái nắm tay lúc tan học, hay tiếng cười của Uyên khi kể chuyện vu vơ cũng đủ làm cả ngày dài trở nên nhẹ nhàng hơn rất nhiều.",
@@ -58,7 +58,7 @@ window.CHRISTMAS_CONFIG = {
   memoriesSection: {
     eyebrow: "Our Polaroid Moments",
     title: "Góc Kỷ Niệm Của Hai Đứa",
-    subtitle: "Bấm vào từng tấm ảnh để xem rõ hơn những khoảnh khắc toi luôn trân trọng.",
+    subtitle: "Bấm vào từng tấm ảnh để xem rõ hơn những khoảnh khắc toi luôn trân trọng và khắc ghi .",
     mobileSwipeHint: "Vuốt ngang để xem thêm kỷ niệm →"
   },
   memories: [
@@ -85,15 +85,15 @@ window.CHRISTMAS_CONFIG = {
       date: "28 • 11 • 2026",
       caption: "Không nghĩ là mình hợp đôi và đôi mình nổ cả lớp đến thế!",
       alt: "bị cả lớp gán ghép, toi cũng ạ!"
-    },
+    }
     {
       image: "assets/images/anh-5.jpg",
       date: "20 • 12 • 2025",
-      caption: "Lần đầu đi date ở bờ hồ đóa",
+      caption: "Lần đầu đi date ở bờ hồ, cũng là nơi ghi trọn tiếng yêu đầu tiên mà kiệt thật lòng nói ra với Uyen ở ngoài đời ",
       alt: "Lần đầu đi date ở bờ hồ đóa"
     },
     {
-      image: "assets/images/memory-6.svg",
+      image: "assets/images/anh-6.jpg",
       date: "25 • 12 • 2026",
       caption: "Giáng Sinh này và thật nhiều mùa đông sau nữa",
       alt: "Dạo bước cùng nhau dưới ánh đèn đêm Giáng Sinh"
