@@ -8,10 +8,10 @@
 
 window.CHRISTMAS_CONFIG = {
   // 1. Thông tin cơ bản của hai bạn
-  recipientName: "my love",          // Tên hoặc biệt danh bạn gái (vd: "Công chúa nhỏ", "Minh Anh")
-  senderName: " người bạn trai yêu dấu",   // Tên hoặc biệt danh của bạn (vd: "Anh yêu", "Tuấn")
-  loveStartDate: "2026-12-05",       // Ngày bắt đầu yêu nhau (định dạng YYYY-MM-DD)
-  christmasDate: "2026-12-25T00:00:00", // Thời điểm đếm ngược đến Giáng Sinh 25/12/2026
+  recipientName: "my love",                // Tên hoặc biệt danh bạn gái (vd: "Công chúa nhỏ", "Minh Anh")
+  senderName: "người bạn trai yêu dấu",    // Tên hoặc biệt danh của bạn (vd: "Anh yêu", "Tuấn")
+  loveStartDate: "2026-12-05",             // Ngày bắt đầu yêu nhau (định dạng YYYY-MM-DD)
+  christmasDate: "2026-12-25T00:00:00",    // Thời điểm đếm ngược đến Giáng Sinh 25/12/2026
 
   // 2. Màn hình mở đầu (Gift Gate)
   welcome: {
@@ -47,8 +47,8 @@ window.CHRISTMAS_CONFIG = {
       "Đây là mùa Giáng Sinh đôi mình được ở cạnh nhau ha! Nhìn lại quãng thời gian từ những ngày đầu còn nhắn tin thâu đêm đến tận bây giờ, điều Kiệt thấy may mắn nhất không phải là những dịp thật lớn lao, mà là có Uyên trong từng khoảnh khắc bình dị mỗi ngày.",
       "Cảm ơn Uyên vì đã luôn kiên nhẫn, dịu dàng và mang đến cho Kiet cảm giác bình yên mỗi khi mệt mỏi. Chỉ cần một tin nhắn hỏi thăm của Uyên, một cái nắm tay lúc tan học, hay tiếng cười của Uyên khi kể chuyện vu vơ cũng đủ làm cả ngày dài trở nên nhẹ nhàng hơn rất nhiều.",
       "Giáng Sinh năm nay, Kiệt không mong điều gì quá xa xôi. Chỉ mong Uyên luôn khỏe mạnh, bình an luôn giữ được nụ cười rạng rỡ thật lòng (uyen chắc cũng biết mà! Uyên đẹp nhát khi mỉm cười đó), và mọi điều tốt đẹp nhất sẽ luôn tìm đến bên Uyên.",
-      "Cảm ơn Uyên đã đồng hành cùng Kiet suốt thời gian qua. Hy vọng Giáng Sinh năm nay, năm sau, và thật nhiều mùa đông sau nữa, người bên cạnh Uyên vẫn luôn là Kiệt."
-      "Wish all tbe best things for you, my love"
+      "Cảm ơn Uyên đã đồng hành cùng Kiet suốt thời gian qua. Hy vọng Giáng Sinh năm nay, năm sau, và thật nhiều mùa đông sau nữa, người bên cạnh Uyên vẫn luôn là Kiệt.",
+      "Wish all the best things for you, my love"
     ],
     closing: "Thương Uyên thật nhiều,",
     signatureTemplate: "{senderName} của Uyên"
