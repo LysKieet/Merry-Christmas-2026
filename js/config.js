@@ -94,10 +94,10 @@ window.CHRISTMAS_CONFIG = {
       alt: "Lần đầu đi date ở bờ hồ đóa"
     },
     {
-      image: "assets/images/anh-6.jpg",
+      image: "assets/images/anh-7.jpg",
       date: "25 • 12 • 2026",
-      caption: "Giáng Sinh này và thật nhiều mùa đông sau nữa",
-      alt: "Dạo bước cùng nhau dưới ánh đèn đêm Giáng Sinh"
+      caption: "Ngày cuối date ở cơ sở 3, lieuuyenconnhohong? Kietmuonyeuuyennhieuhonquatungngay",
+      alt: "Dạo bước cùng nhau trước khi về cs1 trước Giáng Sinh"
     }
   ],
 
