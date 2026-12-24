@@ -89,7 +89,7 @@ window.CHRISTMAS_CONFIG = {
     },
     {
       image: "assets/images/anh-5.jpg",
-      date: "20 • 12 • 2025",
+      date: "5 • 12 • 2026",
       caption: "Lần đầu đi date ở bờ hồ, cũng là nơi ghi trọn tiếng yêu đầu tiên mà kiệt thật lòng nói ra với Uyen ở ngoài đời ",
       alt: "Lần đầu đi date ở bờ hồ đóa"
     },
